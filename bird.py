@@ -5,7 +5,7 @@ import game_world
 import game_framework
 from state_machine import StateMachine
 
-TIME_PER_ACTION = 1/6 # 초당 6번
+TIME_PER_ACTION = 1 / 7 # 초당 7번
 ACTION_PER_TIME = 1.0 / TIME_PER_ACTION
 FRAMES_PER_ACTION = 14
 
