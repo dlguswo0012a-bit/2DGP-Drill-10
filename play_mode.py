@@ -34,6 +34,7 @@ def init():
 
 def update():
     game_world.update()
+    #delay(0.5) # 테스트를 위한 느린 업데이트(강제적 프레임 시간 증가 -> 프레임 드랍), 도착 시간은 동일함
 
 def draw():
     clear_canvas()
