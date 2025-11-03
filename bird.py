@@ -1,5 +1,6 @@
 from pico2d import *
 
+import random
 import game_world
 import game_framework
 from state_machine import StateMachine
@@ -29,6 +30,7 @@ class Fly:
         if self.bird.x < 25 or self.bird.x > 1600 - 25:
             self.bird.dir *= -1
             self.bird.face_dir = self.bird.dir
+
     def draw(self):
         if self.bird.face_dir == 1:  # right
             self.bird.image.clip_composite_draw(int(self.bird.frame) % 5 * 181, 338 - int(self.bird.frame) // 5 * 170, 181, 170, 0, '', self.bird.x, self.bird.y, 50,50)
@@ -38,8 +40,8 @@ class Fly:
 
 class Bird:
     def __init__(self):
-        self.x = 50
-        self.y = 500
+        self.x = random.randrange(25, 1600-25)
+        self.y = random.randrange(400, 600-25)
         self.dir = 1
         self.face_dir = 1
         self.frame = 0
