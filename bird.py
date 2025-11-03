@@ -33,17 +33,17 @@ class Fly:
 
     def draw(self):
         if self.bird.face_dir == 1:  # right
-            self.bird.image.clip_composite_draw(int(self.bird.frame) % 5 * 181, 338 - int(self.bird.frame) // 5 * 170, 181, 170, 0, '', self.bird.x, self.bird.y, 50,50)
+            self.bird.image.clip_composite_draw(int(self.bird.frame) % 5 * 181, 338 - int(self.bird.frame) // 5 * 170, 181, 170, 0, '', self.bird.x, self.bird.y, 60,60)
         else:  # face_dir == -1: # left
-            self.bird.image.clip_composite_draw(int(self.bird.frame) % 5 * 181, 338 - int(self.bird.frame) // 5 * 170, 181, 170, 0, 'h', self.bird.x, self.bird.y, 50,50)
+            self.bird.image.clip_composite_draw(int(self.bird.frame) % 5 * 181, 338 - int(self.bird.frame) // 5 * 170, 181, 170, 0, 'h', self.bird.x, self.bird.y, 60,60)
 
 
 class Bird:
     def __init__(self):
         self.x = random.randrange(25, 1600-25)
         self.y = random.randrange(400, 600-25)
-        self.dir = 1
-        self.face_dir = 1
+        self.dir = random.choice([-1, 1])
+        self.face_dir = self.dir
         self.frame = 0
         self.image = load_image('bird_animation.png')
 
