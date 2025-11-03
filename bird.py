@@ -40,7 +40,7 @@ class Bird:
     def __init__(self):
         self.x = 50
         self.y = 500
-        self.dir = 0
+        self.dir = 1
         self.face_dir = 1
         self.frame = 0
         self.image = load_image('bird_animation.png')
